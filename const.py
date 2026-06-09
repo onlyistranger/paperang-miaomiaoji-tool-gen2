@@ -1,16 +1,34 @@
 #!/usr/bin/python
 # -*-coding:utf-8-*-
+"""
+喵喵机蓝牙通信命令常量定义
+定义了所有与喵喵机打印机通信的命令字节
+"""
 __author__ = "ihciah"
 
 
 class BtCommandByte(object):
+    """蓝牙通信命令字节类
+    
+    包含所有与喵喵机2代打印机通信的命令常量
+    命令字节用于数据包的Command字段，指定操作类型
+    """
+    
     @staticmethod
     def findCommand(c):
+        """根据命令字节查找命令名称
+        
+        Args:
+            c: 命令字节值
+            
+        Returns:
+            对应的命令名称字符串，如果未找到返回"NO_MATCH_COMMAND"
+        """
         keys = filter(lambda x: not x.startswith("__") and BtCommandByte.__getattribute__(BtCommandByte, x) == c,
                       dir(BtCommandByte))
         return keys[0] if keys else "NO_MATCH_COMMAND"
 
-    __fmversion__ = "1.2.7"
+    __fmversion__ = "1.2.7"  # 固件版本号
     PRT_PRINT_DATA = 0
     PRT_PRINT_DATA_COMPRESS = 1
     PRT_FIRMWARE_DATA = 2
